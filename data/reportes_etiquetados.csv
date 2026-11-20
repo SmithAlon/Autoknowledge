@@ -1,0 +1,101 @@
+id,texto,categoria
+REP-001,Se deben actualizar los registros de afiliación de empleados al seguro social.,Recursos Humanos
+REP-002,Un empleado solicita reembolso de gastos de viaje autorizados y presenta comprobantes.,Finanzas
+REP-003,Recursos Humanos debe procesar la baja laboral de una persona que concluyó su contrato.,Recursos Humanos
+REP-004,Las tabletas utilizadas por los repartidores no sincronizan las entregas al regresar a la oficina.,Soporte Técnico
+REP-005,Un colaborador no puede iniciar sesión en su correo institucional después de cambiar la contraseña.,Soporte Técnico
+REP-006,Los mensajes enviados desde el sistema automático no llegan debido a una configuración SMTP incorrecta.,Soporte Técnico
+REP-007,Una encuesta de satisfacción del personal requiere analizar comentarios sobre condiciones laborales.,Recursos Humanos
+REP-008,El cierre contable mensual presenta diferencias entre los egresos y los registros bancarios.,Finanzas
+REP-009,Finanzas analizará las diferencias entre el gasto real y el presupuesto aprobado.,Finanzas
+REP-010,El presupuesto anual necesita ajustes por el incremento de costos de almacenamiento.,Finanzas
+REP-011,Se registró un anticipo pendiente de comprobar para la adquisición de materiales.,Finanzas
+REP-012,Se requiere renovar y configurar licencias del software de oficina en diez computadoras.,Soporte Técnico
+REP-013,El software de punto de venta muestra un error al cerrar la sesión del operador.,Soporte Técnico
+REP-014,Recursos Humanos solicita elaborar el contrato laboral de un nuevo auxiliar de almacén.,Recursos Humanos
+REP-015,El firewall bloquea el acceso autorizado de una sucursal a la plataforma corporativa.,Soporte Técnico
+REP-016,El equipo de análisis de datos necesita ampliar la memoria RAM de una estación de trabajo.,Soporte Técnico
+REP-017,Se requiere preparar la declaración de impuestos de las operaciones del periodo.,Finanzas
+REP-018,Finanzas prepara el balance general del trimestre para su revisión por la dirección.,Finanzas
+REP-019,Recursos Humanos documentará una incidencia disciplinaria conforme al reglamento vigente.,Recursos Humanos
+REP-020,Se registrará un ajuste contable por una diferencia detectada en la valuación del inventario.,Finanzas
+REP-021,Un nuevo empleado necesita asignación de mentor durante sus primeras semanas de trabajo.,Recursos Humanos
+REP-022,El análisis de rentabilidad debe incluir los ingresos y costos de cada ruta logística.,Finanzas
+REP-023,Se pide autorización presupuestal para adquirir equipo de oficina para una sucursal.,Finanzas
+REP-024,La base de datos de operaciones registra tiempos de espera agotados al ejecutar consultas.,Soporte Técnico
+REP-025,El departamento solicita entregar uniformes y gafetes a los empleados recién contratados.,Recursos Humanos
+REP-026,La encuesta de clima laboral identificó necesidades de comunicación entre los equipos.,Recursos Humanos
+REP-027,Durante las videoconferencias de coordinación se interrumpe el audio por problemas de red.,Soporte Técnico
+REP-028,Se analiza la transferencia de un empleado del almacén al área de atención al cliente.,Recursos Humanos
+REP-029,El sitio de la intranet tarda demasiado en cargar los manuales compartidos con el personal.,Soporte Técnico
+REP-030,Se programó la evaluación de desempeño semestral de los supervisores de distribución.,Recursos Humanos
+REP-031,La impresora del área de embarques muestra un error y no genera las etiquetas de envío.,Soporte Técnico
+REP-032,El comité revisará la política de trabajo remoto para el personal administrativo.,Recursos Humanos
+REP-033,Un colaborador solicita una constancia laboral que indique puesto y antigüedad.,Recursos Humanos
+REP-034,La auditoría interna solicita los comprobantes de gastos asociados a la operación mensual.,Finanzas
+REP-035,Se requiere comprobar los movimientos y recibos asociados a la caja chica.,Finanzas
+REP-036,La aplicación móvil de seguimiento de entregas se cierra al capturar la firma del cliente.,Soporte Técnico
+REP-037,Un switch del almacén tiene varios puertos deshabilitados y afecta la comunicación con los equipos.,Soporte Técnico
+REP-038,Se recibió una factura de transporte que debe validarse antes de autorizar el pago.,Finanzas
+REP-039,El presupuesto de combustible supera lo previsto y se solicita explicar la variación.,Finanzas
+REP-040,Se solicita corregir el segundo apellido de un colaborador en su ficha de personal.,Recursos Humanos
+REP-041,La copia de seguridad nocturna no se completó y es necesario revisar el registro de errores.,Soporte Técnico
+REP-042,La red inalámbrica del almacén pierde señal en los pasillos donde se realizan los conteos.,Soporte Técnico
+REP-043,El departamento de talento iniciará el reclutamiento de dos coordinadores de logística.,Recursos Humanos
+REP-044,Una estación de trabajo se reinicia continuamente después de instalar una actualización del sistema operativo.,Soporte Técnico
+REP-045,Un empleado recibe un mensaje de autenticación fallida al ingresar al portal de acceso único.,Soporte Técnico
+REP-046,Finanzas comparará los costos de transporte de las distintas rutas de distribución.,Finanzas
+REP-047,Una colaboradora solicita copia de sus comprobantes de capacitación y constancias internas.,Recursos Humanos
+REP-048,Un escáner de códigos de barras no transmite los productos capturados al sistema central.,Soporte Técnico
+REP-049,Se organizarán entrevistas de selección para candidatos al puesto de técnico administrativo.,Recursos Humanos
+REP-050,Se solicita emitir una orden de pago por el mantenimiento de vehículos de reparto.,Finanzas
+REP-051,Se deben distribuir los gastos de servicios generales entre las áreas beneficiadas.,Finanzas
+REP-052,Se solicita aplicar parches de seguridad a los equipos del área de distribución.,Soporte Técnico
+REP-053,El servidor principal dejó de responder y los usuarios no pueden acceder al sistema de inventarios.,Soporte Técnico
+REP-054,El reporte de cartera vencida indica facturas pendientes de cobro desde hace más de noventa días.,Finanzas
+REP-055,Los operadores deben inscribirse al curso obligatorio de seguridad e higiene laboral.,Recursos Humanos
+REP-056,La aplicación ERP presenta lentitud al consultar existencias y registrar movimientos de almacén.,Soporte Técnico
+REP-057,Contabilidad debe calcular las retenciones fiscales aplicables a un servicio contratado.,Finanzas
+REP-058,Se solicita validar los requisitos fiscales de un comprobante digital de compra.,Finanzas
+REP-059,El área de personal necesita registrar un permiso por motivos familiares de un empleado.,Recursos Humanos
+REP-060,Un usuario quedó bloqueado tras múltiples intentos de acceso y solicita restaurar su cuenta.,Soporte Técnico
+REP-061,Un proveedor emitió una nota de crédito por mercancía devuelta y debe registrarse.,Finanzas
+REP-062,Se reconocerá a los colaboradores destacados por su desempeño y puntualidad.,Recursos Humanos
+REP-063,El área contable necesita realizar la conciliación bancaria correspondiente al cierre semanal.,Finanzas
+REP-064,Un trabajador pide actualizar su domicilio y teléfono en el expediente de personal.,Recursos Humanos
+REP-065,El repositorio de código fuente no permite a los desarrolladores enviar nuevas versiones.,Soporte Técnico
+REP-066,Una computadora no enciende aunque tiene conexión eléctrica y el monitor funciona.,Soporte Técnico
+REP-067,Es necesario actualizar las descripciones de puestos y responsabilidades de cada área.,Recursos Humanos
+REP-068,Se propone un plan de desarrollo profesional para empleados interesados en ascender.,Recursos Humanos
+REP-069,El departamento de cobranza dará seguimiento a facturas vencidas de clientes empresariales.,Finanzas
+REP-070,El coordinador solicita reorganizar los turnos del personal de recepción de mercancías.,Recursos Humanos
+REP-071,El antivirus detectó un archivo malicioso en una computadora del departamento comercial.,Soporte Técnico
+REP-072,El servicio de integración entre el sistema de pedidos y la tienda en línea devuelve errores de API.,Soporte Técnico
+REP-073,Se requiere registrar las certificaciones profesionales obtenidas por el equipo de analistas.,Recursos Humanos
+REP-074,Se abrió una convocatoria interna para cubrir la vacante de supervisor de almacén.,Recursos Humanos
+REP-075,El departamento financiero revisará las tasas de interés de un financiamiento empresarial.,Finanzas
+REP-076,Se deben consolidar las listas de asistencia de los cursos impartidos al personal.,Recursos Humanos
+REP-077,Una colaboradora entregó su incapacidad médica y solicita actualizar su expediente laboral.,Recursos Humanos
+REP-078,El comité financiero evaluará el límite de crédito solicitado por un cliente corporativo.,Finanzas
+REP-079,Se debe calcular la depreciación de los vehículos utilizados para el reparto de productos.,Finanzas
+REP-080,El equipo de respaldo eléctrico del centro de datos reporta una batería dañada.,Soporte Técnico
+REP-081,El certificado de seguridad del portal interno expiró y los navegadores muestran una advertencia.,Soporte Técnico
+REP-082,El disco del servidor de archivos presenta alertas de capacidad y sectores defectuosos.,Soporte Técnico
+REP-083,Se necesita consolidar los ingresos generados por contratos de distribución durante el mes.,Finanzas
+REP-084,La resolución de nombres DNS falla y varias aplicaciones internas no encuentran el servidor.,Soporte Técnico
+REP-085,Finanzas elaborará el estado de resultados para presentarlo a la gerencia.,Finanzas
+REP-086,Se debe completar el proceso de inducción para tres personas que ingresaron esta semana.,Recursos Humanos
+REP-087,El sistema de asistencia muestra faltas que deben justificarse con los registros de entrada.,Recursos Humanos
+REP-088,Los lectores del almacén pierden conectividad al conectarse a la red local de distribución.,Soporte Técnico
+REP-089,Una colaboradora solicita autorización para tomar cinco días de vacaciones el próximo mes.,Recursos Humanos
+REP-090,Contabilidad revisará el saldo de las cuentas por pagar a proveedores de servicios.,Finanzas
+REP-091,Los sensores de temperatura conectados al sistema de monitoreo no están enviando lecturas.,Soporte Técnico
+REP-092,El departamento financiero debe revisar los movimientos del estado de cuenta empresarial.,Finanzas
+REP-093,El equipo de talento evaluará las competencias que requieren los futuros líderes de operaciones.,Recursos Humanos
+REP-094,Contabilidad programará el pago mensual del arrendamiento del centro de distribución.,Finanzas
+REP-095,Los empleados que trabajan a distancia no logran establecer conexión con la VPN corporativa.,Soporte Técnico
+REP-096,"Se actualizará el reglamento interno sobre permisos, descansos y conducta laboral.",Recursos Humanos
+REP-097,Un empleado solicita modificar su horario laboral por cambio de turno autorizado.,Recursos Humanos
+REP-098,Se requiere actualizar la proyección de flujo de efectivo para los próximos dos meses.,Finanzas
+REP-099,El proceso programado que actualiza inventarios dejó de ejecutarse durante la madrugada.,Soporte Técnico
+REP-100,Se identificó un pago duplicado a un proveedor y se solicita gestionar la devolución.,Finanzas
