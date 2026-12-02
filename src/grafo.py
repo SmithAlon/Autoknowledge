@@ -1,4 +1,4 @@
-"""Grafo de conocimiento navegable (pyvis): Reporte, Categoría y Término clave."""
+"""Grafo de conocimiento navegable (pyvis): Documento, Tipo de documento y Término clave."""
 from __future__ import annotations
 
 import html as _html
@@ -8,9 +8,10 @@ import pandas as pd
 from pyvis.network import Network
 from sklearn.metrics.pairwise import cosine_similarity
 
-from .model import terminos_clave
+from .model import COL_CLASE, COL_ID, COL_TEXTO, terminos_clave
 
-COLORES = {"Finanzas": "#2e7d32", "Recursos Humanos": "#c2185b", "Soporte Técnico": "#1565c0"}
+COLORES = {"PEDIMENTO": "#6a1b9a", "COMMERCIAL_INVOICE": "#2e7d32", "PACKING_LIST": "#ef6c00",
+           "BILL_OF_LADING_OR_WAYBILL": "#1565c0", "CARTA_PORTE": "#00838f", "UNKNOWN_OR_OUT_OF_DOMAIN": "#616161"}
 COLOR_OTRO = "#6d4c41"
 
 
@@ -32,11 +33,11 @@ def construir(df: pd.DataFrame, pipe, categoria: str | None = None, foco: str | 
     - nuevo: {'texto','categoria','confianza'} un reporte recién clasificado y sus conexiones.
     """
     tfidf = pipe.named_steps["tfidf"]
-    X = tfidf.transform(df["texto"])
+    X = tfidf.transform(df[COL_TEXTO])
     sims = cosine_similarity(X)
     frec = np.asarray((X > 0).sum(axis=0)).ravel()  # en cuántos reportes aparece cada término
     nombres = list(tfidf.get_feature_names_out())
-    idx = {rid: i for i, rid in enumerate(df["id"])}
+    idx = {rid: i for i, rid in enumerate(df[COL_ID])}
 
     def _terminos(texto, n):
         # solo términos presentes en >= 2 reportes: así conectan reportes distintos
@@ -47,11 +48,11 @@ def construir(df: pd.DataFrame, pipe, categoria: str | None = None, foco: str | 
         vecinos = [j for j in np.argsort(sims[i])[::-1] if j != i and sims[i, j] >= 0.08][:6]
         sel = [i] + vecinos
     elif categoria:
-        sel = list(df.index[df["categoria"] == categoria][:max_reportes])
+        sel = list(df.index[df[COL_CLASE] == categoria][:max_reportes])
     elif nuevo:
         sel = []  # solo el reporte nuevo y sus 3 vecinos más parecidos
     else:
-        sel = list(df.groupby("categoria", group_keys=False).head(max_reportes // 3 + 1).index)
+        sel = list(df.groupby(COL_CLASE, group_keys=False).head(max_reportes // 6 + 1).index)
 
     net = Network(height="560px", width="100%", directed=False, bgcolor="#ffffff", cdn_resources="remote")
     net.barnes_hut(gravity=-6000, spring_length=120)
@@ -66,20 +67,20 @@ def construir(df: pd.DataFrame, pipe, categoria: str | None = None, foco: str | 
 
     for j in sel:
         fila = df.iloc[j]
-        cat = fila["categoria"]
+        cat = fila[COL_CLASE]
         if nodo(f"cat:{cat}", label=_t(cat), shape="box", color=_color(cat), size=32,
                 font={"color": "#ffffff", "size": 18}, title=f"Categoría: {cat}"):
             nodos["Categoría"] += 1
-        resaltado = foco == fila["id"]
-        if nodo(fila["id"], label=fila["id"], shape="dot", size=22 if resaltado else 14, color=_color(cat),
-                borderWidth=4 if resaltado else 1, title=_t(f"{fila['id']}: {fila['texto']}")):
+        resaltado = foco == fila[COL_ID]
+        if nodo(fila[COL_ID], label=fila[COL_ID], shape="dot", size=22 if resaltado else 14, color=_color(cat),
+                borderWidth=4 if resaltado else 1, title=_t(f"{fila[COL_ID]}: {fila[COL_TEXTO]}")):
             nodos["Reporte"] += 1
-        net.add_edge(fila["id"], f"cat:{cat}", label="pertenece a", color="#9e9e9e")
+        net.add_edge(fila[COL_ID], f"cat:{cat}", label="pertenece a", color="#9e9e9e")
         relaciones["pertenece a"] += 1
-        for t in _terminos(fila["texto"], terminos_por_reporte):
+        for t in _terminos(fila[COL_TEXTO], terminos_por_reporte):
             if nodo(f"t:{t}", label=t, shape="ellipse", color="#ffb300", size=10, title="Término clave"):
                 nodos["Término clave"] += 1
-            net.add_edge(fila["id"], f"t:{t}", label="contiene", color="#ffe082", dashes=True)
+            net.add_edge(fila[COL_ID], f"t:{t}", label="contiene", color="#ffe082", dashes=True)
             relaciones["contiene"] += 1
 
     # relaciones de similitud entre los reportes visibles (evidencia de la recomendación)
@@ -87,7 +88,7 @@ def construir(df: pd.DataFrame, pipe, categoria: str | None = None, foco: str | 
         for b in range(a + 1, len(sel)):
             s = sims[sel[a], sel[b]]
             if s >= umbral_similitud + 0.05 or (foco and sel[a] == idx.get(foco) and s >= 0.08):
-                net.add_edge(df.iloc[sel[a]]["id"], df.iloc[sel[b]]["id"], label=f"{s:.2f}", color="#455a64",
+                net.add_edge(df.iloc[sel[a]][COL_ID], df.iloc[sel[b]][COL_ID], label=f"{s:.2f}", color="#455a64",
                              width=1 + 3 * float(s), title=f"Similitud coseno: {s:.2f}")
                 relaciones["es similar a"] += 1
 
@@ -109,10 +110,10 @@ def construir(df: pd.DataFrame, pipe, categoria: str | None = None, foco: str | 
         qs = cosine_similarity(tfidf.transform([nuevo["texto"]]), X)[0]
         for j in np.argsort(qs)[::-1][:3]:
             if qs[j] > 0:
-                if nodo(df.iloc[j]["id"], label=df.iloc[j]["id"], shape="dot", size=14, color=_color(df.iloc[j]["categoria"]),
-                        title=_t(df.iloc[j]["texto"])):
+                if nodo(df.iloc[j][COL_ID], label=df.iloc[j][COL_ID], shape="dot", size=14, color=_color(df.iloc[j][COL_CLASE]),
+                        title=_t(df.iloc[j][COL_TEXTO])):
                     nodos["Reporte"] += 1
-                net.add_edge("NUEVO", df.iloc[j]["id"], label=f"{qs[j]:.2f}", color="#455a64", width=1 + 3 * float(qs[j]))
+                net.add_edge("NUEVO", df.iloc[j][COL_ID], label=f"{qs[j]:.2f}", color="#455a64", width=1 + 3 * float(qs[j]))
                 relaciones["es similar a"] += 1
 
     net.set_options('{"interaction":{"hover":true,"navigationButtons":true},"edges":{"font":{"size":9}}}')
