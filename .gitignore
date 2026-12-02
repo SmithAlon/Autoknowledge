@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 data/autoknowledge.db
 .DS_Store
+models/
