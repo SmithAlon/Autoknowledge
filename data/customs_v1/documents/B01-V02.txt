@@ -1,0 +1,10 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+BILL OF LADING
+Pro Number TCS-BOL-2026-3741
+Shipper Northstar Components LLC
+Consignee Industrias Rio Claro, S.A. de C.V.
+Carrier Transportes Camino Solar, S.A. de C.V.
+Origin North Valley, Ontario Destination Monterrey, Nuevo Leon
+Equipment TEST-TRAILER-85 Seal TEST-SEAL-6043
+Pieces 22 Weight 1230 kg
+Freight Terms Collect

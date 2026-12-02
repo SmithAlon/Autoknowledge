@@ -1,0 +1,7 @@
+COTIZACION QUOTATION SYNTHETIC
+Quotation QTE-2026-7314
+Supplier Servicios Administrativos Faro, S.A. de C.V. Customer Almacenes Puerta del Desierto, S.A. de C.V.
+Item Training room rental
+Quantity 5 days
+Unit price MXN 8,300.00
+Quote total MXN 41,500.00

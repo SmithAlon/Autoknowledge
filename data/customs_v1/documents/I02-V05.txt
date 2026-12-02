@@ -1,0 +1,12 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+FACTURA COMERCIAL
+Numero FIC-2026-8056
+Vendedor Logistica Horizonte Azul, S.A. de C.V.
+Comprador Industrias Rio Claro, S.A. de C.V.
+Clave | Descripcion | Cantidad | Precio unitario | Importe
+AX-1042 | Modular sensor bracket | 73 pieces | USD 18.00 | USD 1,314.00
+AX-1042 | Modular sensor bracket | 67 pieces | USD 32.00 | USD 2,144.00
+CX-3105 | Polymer protective sleeve | 159 meters | USD 25.00 | USD 3,975.00
+CX-3105 | Polymer protective sleeve | 248 meters | USD 120.00 | USD 29,760.00
+CX-3105 | Polymer protective sleeve | 539 meters | USD 97.00 | USD 52,283.00
+Moneda MXN

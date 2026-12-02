@@ -1,0 +1,18 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+REPORTE DE OPERACION ADUANERA
+Referencia SYN-CUS-2026-25709
+Importador Industrias Rio Claro, S.A. de C.V. Proveedor Northstar Components LLC
+Embarque SHP-2026-58218
+PARTIDAS
+EL-5521 | Stainless mounting plate | 435 pieces
+CX-3105 | Polymer protective sleeve | 399 meters
+CX-3105 | Polymer protective sleeve | 199 meters
+AX-1042 | Modular sensor bracket | 131 pieces
+EL-5521 | Stainless mounting plate | 334 pieces
+EL-5521 | Stainless mounting plate | 398 pieces
+DV-4410 | Low-voltage control enclosure | 524 pieces
+BR-2207 | Insulated copper terminal kit | 560 kits
+BR-2207 | Insulated copper terminal kit | 335 kits
+CX-3105 | Polymer protective sleeve | 379 meters
+FM-6308 | Industrial label roll | 17 rolls
+Estatus PENDIENTE DE VALIDACION HUMANA

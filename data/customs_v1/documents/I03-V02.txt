@@ -1,0 +1,9 @@
+SYNTHETIC TEST DOCUMENT
+No NCI-2026-5510 Date Fecha 2026-11-19
+Seller Vendedor Northstar Components LLC
+Buyer Comprador Industrias Rio Claro, S.A. de C.V.
+Part Number Clave EL-5521
+Description Descripcion Stainless mounting plate
+Qty Cantidad 786
+Unit Price Precio Unitario USD 38.00
+Amount Due Total USD 29,868.00

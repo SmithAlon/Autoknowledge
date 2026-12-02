@@ -1,0 +1,10 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+COMMERCIAL INVOICE
+Invoice Number NCI-INV-2026-3184
+Seller Northstar Components LLC
+Buyer Industrias Rio Claro, S.A. de C.V.
+Ship To Nuevo Laredo, Tamaulipas
+Description | Quantity | Unit Price | Amount
+BR-2207 | Insulated copper terminal kit | 107 kits | USD 46.00 | USD 4,922.00
+Currency USD
+Freight USD 120.00

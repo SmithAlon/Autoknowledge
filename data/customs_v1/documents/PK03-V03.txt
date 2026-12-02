@@ -1,0 +1,7 @@
+SYNTHETIC TEST DOCUMENT
+Shipment SHP-2026-77512
+Pallet PLT-09 Carton CTN-034
+Part BR-2207 Insulated copper terminal kit
+Qty 174 kits Lot LOT-TEST-773
+Net 104 KG Gross 117 KG
+Size 104 X 82 X 81 CM

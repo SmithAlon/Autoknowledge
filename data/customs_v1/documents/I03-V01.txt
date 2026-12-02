@@ -1,0 +1,9 @@
+SYNTHETIC TEST DOCUMENT
+No NCI-2026-5419 Date Fecha 2026-11-18
+Seller Vendedor Northstar Components LLC
+Buyer Comprador Industrias Rio Claro, S.A. de C.V.
+Part Number Clave BR-2207
+Description Descripcion Insulated copper terminal kit
+Qty Cantidad 305
+Unit Price Precio Unitario USD 32.00
+Amount Due Total USD 9,760.00

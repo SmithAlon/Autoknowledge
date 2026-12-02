@@ -1,0 +1,10 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+PEDIMENTO SINTETICO - REPORTE DE OPERACION ADUANERA
+Referencia SYN-CUS-2026-25017
+Importador Industrias Rio Claro, S.A. de C.V. Proveedor Northstar Components LLC
+Embarque SHP-2026-58214
+PARTIDAS
+BR-2207 | Insulated copper terminal kit | 205 kits
+AX-1042 | Modular sensor bracket | 95 pieces
+BR-2207 | Insulated copper terminal kit | 338 kits
+Estatus PENDIENTE DE VALIDACION HUMANA

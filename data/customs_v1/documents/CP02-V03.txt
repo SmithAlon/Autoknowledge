@@ -1,0 +1,11 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+CARTA PORTE INTERNATIONAL TRANSPORT TEST SUMMARY
+Reference SYN-CP-2026-73897
+International transport YES TEST DATA
+Origin country FICTIONAL-US Destination FICTIONAL-MX
+Shipper Northstar Components LLC
+Consignee Industrias Rio Claro, S.A. de C.V.
+Origin Silver Mesa, Texas Destination Saltillo, Coahuila
+Goods BR-2207 Insulated copper terminal kit
+Quantity 165 kits
+Gross weight 505 kg

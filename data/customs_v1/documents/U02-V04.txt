@@ -1,0 +1,5 @@
+SYNTHETIC IT SUPPORT TICKET
+Ticket IT-TEST-4824
+Requester Marco Salcedo
+Issue laptop cannot connect to training network after password reset
+Device TEST-LAPTOP-207

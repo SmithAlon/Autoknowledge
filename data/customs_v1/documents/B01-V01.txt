@@ -1,0 +1,10 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+BILL OF LADING
+BOL Number TCS-BOL-2026-3618
+Shipper Northstar Components LLC
+Consignee Industrias Rio Claro, S.A. de C.V.
+Carrier Transportes Camino Solar, S.A. de C.V.
+Origin Silver Mesa, Texas Destination Nuevo Laredo, Tamaulipas
+Equipment TEST-TRAILER-84 Seal TEST-SEAL-6042
+Pieces 18 Weight 980 kg
+Freight Terms Prepaid

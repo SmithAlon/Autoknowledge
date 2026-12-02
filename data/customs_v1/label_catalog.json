@@ -1,0 +1,85 @@
+{
+  "catalog_version": "catalogo-aduanas-1.0.0",
+  "descripcion": "Catálogo de tipos de documento para la Fase 1 (clasificación). Solo indica QUÉ TIPO de documento es; no valida contenido, no clasifica fracciones arancelarias y no emite conclusiones legales.",
+  "regla_minimo_ejemplos": "Roadmap: con menos de 30 ejemplos representativos por clase, la clase se combina o se pospone. Las 5 clases ACTIVE tienen 15 ejemplos sintéticos cada una (3 familias de plantilla), por debajo de ese mínimo; se mantienen activas por decisión explícita del alcance de la Release 1 y se reporta como limitación.",
+  "clases": [
+    {
+      "label": "PEDIMENTO",
+      "status": "ACTIVE",
+      "definicion": "Declaración aduanera mexicana (o su resumen/reporte de operación) que identifica la operación de comercio exterior: aduana, importador/exportador, referencia, partidas y mercancía.",
+      "pistas_positivas": ["pedimento", "aduana", "operacion aduanera", "importador", "importacion", "exportacion", "partidas", "clave de pedimento", "agente aduanal"],
+      "pistas_negativas": ["unit price / precio unitario con importes (factura)", "transportista y operador de unidad (carta porte)", "detalle de bultos/pallets sin datos de operación aduanera (lista de empaque)"],
+      "ejemplos_en_dataset": 15
+    },
+    {
+      "label": "COMMERCIAL_INVOICE",
+      "status": "ACTIVE",
+      "definicion": "Factura comercial de compraventa internacional: vendedor, comprador, descripción de mercancía, cantidad, precio unitario e importe.",
+      "pistas_positivas": ["commercial invoice", "factura comercial", "invoice number", "seller / vendedor", "buyer / comprador", "unit price / precio unitario", "amount / importe", "currency / moneda"],
+      "pistas_negativas": ["solo pesos y dimensiones sin precios (lista de empaque)", "cotización sin venta concretada (fuera de dominio)", "estado financiero mensual (fuera de dominio)"],
+      "ejemplos_en_dataset": 15
+    },
+    {
+      "label": "PACKING_LIST",
+      "status": "ACTIVE",
+      "definicion": "Lista de empaque: detalle físico del embarque por bulto, pallet o caja (cantidades, pesos neto/bruto, dimensiones, lotes), normalmente sin precios.",
+      "pistas_positivas": ["packing list", "lista de empaque", "reporte de empaque", "pallet", "carton / caja", "net weight / peso neto", "gross weight / peso bruto", "dimensions", "lot"],
+      "pistas_negativas": ["precios e importes (factura)", "transportista, origen y destino como eje del documento (guía o carta porte)"],
+      "ejemplos_en_dataset": 15
+    },
+    {
+      "label": "BILL_OF_LADING_OR_WAYBILL",
+      "status": "ACTIVE",
+      "definicion": "Documento de transporte que ampara el contrato o la recepción de carga por el transportista: conocimiento de embarque (BOL), guía aérea (AWB) o guía de carga.",
+      "pistas_positivas": ["bill of lading", "BOL", "air waybill", "AWB", "waybill", "shipper / remitente", "consignee / consignatario", "carrier / transportista", "freight terms", "chargeable weight"],
+      "pistas_negativas": ["complemento Carta Porte de CFDI con autotransporte, unidad y operador (CARTA_PORTE)", "precios de mercancía (factura)"],
+      "nota_ambiguedad": "El dataset sintético incluye guías bilingües (B03) cuyo título dice 'CARTA DE PORTE INTERNA'; están etiquetadas como BILL_OF_LADING_OR_WAYBILL. Es una frontera difícil con CARTA_PORTE y debe ir a revisión humana si el modelo duda.",
+      "ejemplos_en_dataset": 15
+    },
+    {
+      "label": "CARTA_PORTE",
+      "status": "ACTIVE",
+      "definicion": "Carta Porte mexicana (complemento de CFDI o su resumen) para el traslado de mercancías: autotransporte, origen/destino, mercancías, unidad y operador.",
+      "pistas_positivas": ["carta porte", "autotransporte", "transportista", "operador", "unidad", "origen", "destino", "mercancias", "transporte internacional"],
+      "pistas_negativas": ["conocimiento de embarque o guía aérea de un transportista extranjero (BILL_OF_LADING_OR_WAYBILL)", "operación aduanera con importador y aduana (PEDIMENTO)"],
+      "ejemplos_en_dataset": 15
+    },
+    {
+      "label": "UNKNOWN_OR_OUT_OF_DOMAIN",
+      "status": "ACTIVE",
+      "definicion": "Cualquier documento que no pertenece al catálogo aprobado: recursos humanos, soporte de TI, minutas, contratos de servicio, estados financieros, cotizaciones, mantenimiento, etc. Nunca se archiva automáticamente.",
+      "pistas_positivas": ["ticket", "minuta / meeting minutes", "service agreement", "solicitud de ausencia", "financial summary", "cotización / quotation", "mantenimiento"],
+      "pistas_negativas": ["cualquier pista positiva fuerte de una clase ACTIVE"],
+      "politica_ruteo": "Siempre Ruta B (revisión humana) aunque la probabilidad sea alta.",
+      "ejemplos_en_dataset": 35
+    },
+    {
+      "label": "INVENTORY_REPORT",
+      "status": "POSTPONED",
+      "definicion": "Reporte de existencias de almacén por SKU, ubicación y fecha.",
+      "motivo_pospuesto": "0 ejemplos en synthetic_customs_dataset_v1; la regla del roadmap exige al menos 30 ejemplos representativos.",
+      "ejemplos_en_dataset": 0
+    },
+    {
+      "label": "WAREHOUSE_RECEIPT",
+      "status": "POSTPONED",
+      "definicion": "Constancia de recepción de mercancía en almacén (entrada).",
+      "motivo_pospuesto": "0 ejemplos en synthetic_customs_dataset_v1; la regla del roadmap exige al menos 30 ejemplos representativos.",
+      "ejemplos_en_dataset": 0
+    },
+    {
+      "label": "PERMIT_OR_CERTIFICATE",
+      "status": "POSTPONED",
+      "definicion": "Permiso, certificado de origen o documento regulatorio no arancelario asociado a la mercancía.",
+      "motivo_pospuesto": "0 ejemplos en synthetic_customs_dataset_v1; la regla del roadmap exige al menos 30 ejemplos representativos.",
+      "ejemplos_en_dataset": 0
+    },
+    {
+      "label": "PROOF_OF_DELIVERY",
+      "status": "POSTPONED",
+      "definicion": "Acuse o prueba de entrega firmada por quien recibe.",
+      "motivo_pospuesto": "0 ejemplos en synthetic_customs_dataset_v1; la regla del roadmap exige al menos 30 ejemplos representativos.",
+      "ejemplos_en_dataset": 0
+    }
+  ]
+}

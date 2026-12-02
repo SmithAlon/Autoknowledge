@@ -1,0 +1,14 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+COMMERCIAL INVOICE
+Invoice Number NCI-INV-2026-3422
+Seller Northstar Components LLC
+Bill To Industrias Rio Claro, S.A. de C.V.
+Ship To Saltillo, Coahuila
+Description | Quantity | Unit Price | Amount
+EL-5521 | Stainless mounting plate | 125 pieces | USD 64.00 | USD 8,000.00
+BR-2207 | Insulated copper terminal kit | 269 kits | USD 75.00 | USD 20,175.00
+EL-5521 | Stainless mounting plate | 471 pieces | USD 35.00 | USD 16,485.00
+FM-6308 | Industrial label roll | 469 rolls | USD 38.00 | USD 17,822.00
+CX-3105 | Polymer protective sleeve | 113 meters | USD 30.00 | USD 3,390.00
+Currency USD
+Freight USD 270.00

@@ -1,0 +1,10 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+FACTURA COMERCIAL
+Numero FIC-2026-7890
+Vendedor Logistica Horizonte Azul, S.A. de C.V.
+Comprador Industrias Rio Claro, S.A. de C.V.
+Clave | Descripcion | Cantidad | Precio unitario | Importe
+EL-5521 | Stainless mounting plate | 216 pieces | USD 23.00 | USD 4,968.00
+DV-4410 | Low-voltage control enclosure | 31 pieces | USD 92.00 | USD 2,852.00
+BR-2207 | Insulated copper terminal kit | 447 kits | USD 103.00 | USD 46,041.00
+Moneda MXN

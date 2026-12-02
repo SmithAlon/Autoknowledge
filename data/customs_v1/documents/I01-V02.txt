@@ -1,0 +1,12 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+COMMERCIAL INVOICE
+Invoice Number NCI-INV-2026-3303
+Seller Northstar Components LLC
+Sold To Industrias Rio Claro, S.A. de C.V.
+Ship To Monterrey, Nuevo Leon
+Description | Quantity | Unit Price | Amount
+EL-5521 | Stainless mounting plate | 356 pieces | USD 30.00 | USD 10,680.00
+CX-3105 | Polymer protective sleeve | 508 meters | USD 23.00 | USD 11,684.00
+BR-2207 | Insulated copper terminal kit | 524 kits | USD 56.00 | USD 29,344.00
+Currency USD
+Freight USD 195.00

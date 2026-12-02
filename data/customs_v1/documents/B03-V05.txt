@@ -1,0 +1,9 @@
+SYNTHETIC TEST RECORD
+CARTA DE PORTE INTERNA DE PRUEBA
+Ref TCS-TEST-1480
+Remitente Shipper Northstar Components LLC
+Consignatario Consignee Industrias Rio Claro, S.A. de C.V.
+Transportista Carrier Transportes Camino Solar, S.A. de C.V.
+Origen Silver Mesa, Texas Destino Nuevo Laredo, Tamaulipas
+Bultos 30 Peso 1940 KG
+Mercancia Stainless mounting plate

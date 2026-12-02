@@ -1,0 +1,5 @@
+SYNTHETIC IT SUPPORT TICKET
+Ticket IT-TEST-4821
+Requester Elena Marin
+Issue laptop cannot connect to training network after password reset
+Device TEST-LAPTOP-204

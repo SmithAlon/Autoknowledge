@@ -1,0 +1,11 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+CARTA PORTE INTERNATIONAL TRANSPORT TEST SUMMARY
+Reference SYN-CP-2026-73744
+International transport YES TEST DATA
+Origin country FICTIONAL-CA Destination FICTIONAL-MX
+Shipper Summit Harbor Trading Ltd.
+Consignee Industrias Rio Claro, S.A. de C.V.
+Origin North Valley, Ontario Destination Monterrey, Nuevo Leon
+Goods EL-5521 Stainless mounting plate
+Quantity 120 pieces
+Gross weight 405 kg

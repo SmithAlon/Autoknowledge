@@ -17,7 +17,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 from .nlp import normalizar, palabras_por_raiz, raiz
 
 RAIZ = Path(__file__).resolve().parent.parent
-DATASET = RAIZ / "data" / "reportes_etiquetados.csv"
+DATASET = RAIZ / "data" / "legacy" / "reportes_etiquetados.csv"  # temporal: se reemplaza por customs_v1
 UMBRAL_DEFECTO = 0.70  # calibrado con validación cruzada (ver docs/); el 80 % de la Parte 1 se puede probar en la app
 
 

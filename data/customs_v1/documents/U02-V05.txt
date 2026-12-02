@@ -1,0 +1,5 @@
+SYNTHETIC IT SUPPORT TICKET
+Ticket IT-TEST-4825
+Requester Irene Campos
+Issue laptop cannot connect to training network after password reset
+Device TEST-LAPTOP-208

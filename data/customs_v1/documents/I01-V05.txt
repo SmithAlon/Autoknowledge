@@ -1,0 +1,18 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+COMMERCIAL INVOICE
+Invoice Number NCI-INV-2026-3660
+Seller Northstar Components LLC
+Sold To Industrias Rio Claro, S.A. de C.V.
+Ship To Nuevo Laredo, Tamaulipas
+Description | Quantity | Unit Price | Amount
+CX-3105 | Polymer protective sleeve | 187 meters | USD 119.00 | USD 22,253.00
+BR-2207 | Insulated copper terminal kit | 120 kits | USD 29.00 | USD 3,480.00
+DV-4410 | Low-voltage control enclosure | 152 pieces | USD 17.00 | USD 2,584.00
+BR-2207 | Insulated copper terminal kit | 326 kits | USD 104.00 | USD 33,904.00
+CX-3105 | Polymer protective sleeve | 260 meters | USD 59.00 | USD 15,340.00
+FM-6308 | Industrial label roll | 96 rolls | USD 115.00 | USD 11,040.00
+BR-2207 | Insulated copper terminal kit | 578 kits | USD 91.00 | USD 52,598.00
+EL-5521 | Stainless mounting plate | 307 pieces | USD 28.00 | USD 8,596.00
+EL-5521 | Stainless mounting plate | 467 pieces | USD 46.00 | USD 21,482.00
+Currency USD
+Freight USD 420.00

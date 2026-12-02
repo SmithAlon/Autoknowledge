@@ -1,0 +1,10 @@
+SYNTHETIC TEST DATA
+PALLET PACKING REPORT REPORTE DE EMPAQUE
+Reference NCI-PL-2026-5619
+Pallet PLT-TEST-05
+Cartons 7
+SKU EL-5521 Description Stainless mounting plate
+Units per carton 7
+Net weight Peso neto 280 kg
+Gross weight Peso bruto 315 kg
+Dimensions 125 x 100 x 118 cm

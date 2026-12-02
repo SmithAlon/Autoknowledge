@@ -1,0 +1,13 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+PACKING LIST
+Packing List NCI-PL-2026-4644
+Shipment SHP-2026-58216
+Ship From Northstar Components LLC
+Ship To Industrias Rio Claro, S.A. de C.V.
+Package | Part Number | Description | Quantity | Net Weight | Gross Weight
+AX-1042 | Modular sensor bracket | 99 pieces
+CX-3105 | Polymer protective sleeve | 352 meters
+DV-4410 | Low-voltage control enclosure | 593 pieces
+CX-3105 | Polymer protective sleeve | 150 meters
+BR-2207 | Insulated copper terminal kit | 250 kits
+Total Packages 5

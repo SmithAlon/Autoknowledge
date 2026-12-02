@@ -1,0 +1,10 @@
+SYNTHETIC TEST DATA
+PALLET PACKING REPORT REPORTE DE EMPAQUE
+Reference NCI-PL-2026-5946
+Pallet PLT-TEST-08
+Cartons 16
+SKU AX-1042 Description Modular sensor bracket
+Units per carton 13
+Net weight Peso neto 460 kg
+Gross weight Peso bruto 510 kg
+Dimensions 140 x 100 x 142 cm

@@ -1,0 +1,11 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+FACTURA COMERCIAL
+Numero FIC-2026-7973
+Proveedor Logistica Horizonte Azul, S.A. de C.V.
+Cliente Industrias Rio Claro, S.A. de C.V.
+Clave | Descripcion | Cantidad | Precio unitario | Importe
+BR-2207 | Insulated copper terminal kit | 428 kits | USD 21.00 | USD 8,988.00
+CX-3105 | Polymer protective sleeve | 563 meters | USD 50.00 | USD 28,150.00
+CX-3105 | Polymer protective sleeve | 499 meters | USD 74.00 | USD 36,926.00
+DV-4410 | Low-voltage control enclosure | 584 pieces | USD 43.00 | USD 25,112.00
+Moneda MXN

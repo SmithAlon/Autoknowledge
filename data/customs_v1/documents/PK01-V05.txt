@@ -1,0 +1,17 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+PACKING LIST
+Packing List NCI-PL-2026-4846
+Shipment SHP-2026-58218
+Ship From Northstar Components LLC
+Ship To Industrias Rio Claro, S.A. de C.V.
+Package | Part Number | Description | Quantity | Net Weight | Gross Weight
+DV-4410 | Low-voltage control enclosure | 35 pieces
+CX-3105 | Polymer protective sleeve | 187 meters
+BR-2207 | Insulated copper terminal kit | 355 kits
+EL-5521 | Stainless mounting plate | 158 pieces
+BR-2207 | Insulated copper terminal kit | 281 kits
+FM-6308 | Industrial label roll | 96 rolls
+BR-2207 | Insulated copper terminal kit | 151 kits
+FM-6308 | Industrial label roll | 392 rolls
+CX-3105 | Polymer protective sleeve | 9 meters
+Total Packages 9

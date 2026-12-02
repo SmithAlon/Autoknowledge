@@ -1,0 +1,10 @@
+SYNTHETIC TEST DATA
+PALLET PACKING REPORT REPORTE DE EMPAQUE
+Reference NCI-PL-2026-5510
+Pallet PLT-TEST-04
+Cartons 4
+SKU BR-2207 Description Insulated copper terminal kit
+Units per carton 5
+Net weight Peso neto 220 kg
+Gross weight Peso bruto 250 kg
+Dimensions 120 x 100 x 110 cm

@@ -1,0 +1,11 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+PACKING LIST
+Packing List NCI-PL-2026-4543
+Shipment SHP-2026-58215
+Ship From Northstar Components LLC
+Ship To Industrias Rio Claro, S.A. de C.V.
+Package | Part Number | Description | Quantity | Net Weight | Gross Weight
+BR-2207 | Insulated copper terminal kit | 223 kits
+BR-2207 | Insulated copper terminal kit | 284 kits
+DV-4410 | Low-voltage control enclosure | 430 pieces
+Total Packages 3

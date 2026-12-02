@@ -1,0 +1,11 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+AIR WAYBILL SUMMARY
+AWB ANB-AWB-TEST-804935
+Carrier AeroCarga Nube Blanca Ltd.
+Shipper Summit Harbor Trading Ltd. Consignee Industrias Rio Claro, S.A. de C.V.
+Departure North Valley Test Airport 2
+Destination Rio Claro Test Airport 2
+Pieces 8
+Gross Weight 225 kg
+Chargeable Weight 243 kg
+Goods Insulated copper terminal kit

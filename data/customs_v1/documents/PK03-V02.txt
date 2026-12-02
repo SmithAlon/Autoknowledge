@@ -1,0 +1,7 @@
+SYNTHETIC TEST DOCUMENT
+Shipment SHP-2026-77511
+Pallet PLT-08 Carton CTN-033
+Part EL-5521 Stainless mounting plate
+Qty 137 pieces Lot LOT-TEST-772
+Net 93 KG Gross 104 KG
+Size 102 X 81 X 78 CM

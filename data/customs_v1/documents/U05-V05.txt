@@ -1,0 +1,5 @@
+SYNTHETIC MONTHLY FINANCIAL SUMMARY
+Revenue USD 47,200
+Administrative expense USD 20,300
+Software expense USD 5,100
+Net result USD 21,800

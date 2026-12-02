@@ -1,0 +1,9 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+PACKING LIST
+Packing List NCI-PL-2026-4442
+Shipment SHP-2026-58214
+Ship From Northstar Components LLC
+Ship To Industrias Rio Claro, S.A. de C.V.
+Package | Part Number | Description | Quantity | Net Weight | Gross Weight
+EL-5521 | Stainless mounting plate | 345 pieces
+Total Packages 1

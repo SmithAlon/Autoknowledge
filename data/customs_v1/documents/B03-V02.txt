@@ -1,0 +1,9 @@
+SYNTHETIC TEST RECORD
+WAYBILL CARTA DE PORTE INTERNA DE PRUEBA
+Ref TCS-TEST-1258
+Remitente Shipper Northstar Components LLC
+Consignatario Consignee Industrias Rio Claro, S.A. de C.V.
+Transportista Carrier Transportes Camino Solar, S.A. de C.V.
+Origen North Valley, Ontario Destino Monterrey, Nuevo Leon
+Bultos 21 Peso 1220 KG
+Mercancia Insulated copper terminal kit

@@ -1,0 +1,7 @@
+SYNTHETIC TEST DOCUMENT
+Shipment SHP-2026-77513
+Pallet PLT-10 Carton CTN-035
+Part AX-1042 Modular sensor bracket
+Qty 211 pieces Lot LOT-TEST-774
+Net 115 KG Gross 130 KG
+Size 106 X 83 X 84 CM

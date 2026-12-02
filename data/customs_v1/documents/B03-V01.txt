@@ -1,0 +1,9 @@
+SYNTHETIC TEST RECORD
+WAYBILL CARTA DE PORTE INTERNA DE PRUEBA
+Ref TCS-TEST-1184
+Remitente Shipper Northstar Components LLC
+Consignatario Consignee Industrias Rio Claro, S.A. de C.V.
+Transportista Carrier Transportes Camino Solar, S.A. de C.V.
+Origen Silver Mesa, Texas Destino Nuevo Laredo, Tamaulipas
+Bultos 18 Peso 980 KG
+Mercancia Modular sensor bracket

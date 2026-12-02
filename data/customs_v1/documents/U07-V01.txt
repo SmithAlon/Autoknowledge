@@ -1,0 +1,6 @@
+REPORTE DE INSPECCION DE MANTENIMIENTO
+Ubicacion edificio capacitacion zona A
+Equipo proyector TEST-PROJ-22
+Piezas cable control soporte
+Cantidad accesorios 4
+Condicion limpieza preventiva

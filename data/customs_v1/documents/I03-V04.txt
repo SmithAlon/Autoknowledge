@@ -1,0 +1,10 @@
+SYNTHETIC TEST DOCUMENT
+No NCI-2026-5692 Date Fecha 2026-11-21
+Seller Vendedor Northstar Components LLC
+Buyer Comprador Industrias Rio Claro, S.A. de C.V.
+Part Number Clave AX-1042
+Description Descripcion Modular sensor bracket
+Qty Cantidad 144
+Unit Price Precio Unitario USD 50.00
+Amount Due Total USD 7,200.00
+Gross Weight Peso bruto 180 kg

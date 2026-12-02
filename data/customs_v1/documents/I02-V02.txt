@@ -1,0 +1,9 @@
+SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE
+FACTURA COMERCIAL
+Numero FIC-2026-7807
+Proveedor Logistica Horizonte Azul, S.A. de C.V.
+Cliente Industrias Rio Claro, S.A. de C.V.
+Clave | Descripcion | Cantidad | Precio unitario | Importe
+FM-6308 | Industrial label roll | 338 rolls | USD 94.00 | USD 31,772.00
+FM-6308 | Industrial label roll | 414 rolls | USD 119.00 | USD 49,266.00
+Moneda MXN

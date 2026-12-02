@@ -1,0 +1,6 @@
+REPORTE DE INSPECCION DE MANTENIMIENTO
+Ubicacion edificio capacitacion zona B
+Equipo proyector TEST-PROJ-23
+Piezas cable control soporte
+Cantidad accesorios 5
+Condicion limpieza preventiva

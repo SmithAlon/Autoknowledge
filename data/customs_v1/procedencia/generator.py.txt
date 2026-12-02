@@ -1,0 +1,69 @@
+from pathlib import Path
+import random,csv,json,hashlib,zipfile,shutil
+R=random.Random(20261201)
+root=Path('/mnt/data/_dataset_work/synthetic_customs_dataset_v1'); shutil.rmtree(root,ignore_errors=True); (root/'documents').mkdir(parents=True)
+org=['Northstar Components LLC','Industrias Rio Claro, S.A. de C.V.','Logistica Horizonte Azul, S.A. de C.V.','Transportes Camino Solar, S.A. de C.V.','AeroCarga Nube Blanca Ltd.','Almacenes Puerta del Desierto, S.A. de C.V.','Servicios Administrativos Faro, S.A. de C.V.','Summit Harbor Trading Ltd.']
+prod=[('AX-1042','Modular sensor bracket','pieces'),('BR-2207','Insulated copper terminal kit','kits'),('CX-3105','Polymer protective sleeve','meters'),('DV-4410','Low-voltage control enclosure','pieces'),('EL-5521','Stainless mounting plate','pieces'),('FM-6308','Industrial label roll','rolls')]
+places=['Silver Mesa, Texas','North Valley, Ontario','Nuevo Laredo, Tamaulipas','Monterrey, Nuevo Leon','Saltillo, Coahuila','Reynosa, Tamaulipas']
+people=['Elena Marin','Tomas Vega','Julia Robles','Marco Salcedo','Irene Campos']
+W='SYNTHETIC - NOT VALID FOR COMMERCIAL, TAX, TRANSPORT, OR CUSTOMS USE'
+meta=[]
+def add(tid,group,cat,lang,diff,title,v,text,note):
+ i=f'{tid}-V{v+1:02d}'; fn=i+'.txt'; p=root/'documents'/fn; p.write_text(text.strip()+'\n',encoding='utf-8'); h=hashlib.sha256(p.read_bytes()).hexdigest()
+ meta.append(dict(record_id=i,file_name=fn,template_id=tid,template_group=group,final_category=cat,language=lang,difficulty=diff,has_explicit_title=title,is_synthetic=True,is_out_of_domain=cat=='UNKNOWN_OR_OUT_OF_DOMAIN',random_seed=20261201+len(meta),generator_version='1.0.0',created_at='2026-12-01T11:24:00-06:00',source_text_hash=h,review_status='GENERATED_QA_PASSED',variation_notes=note,character_count=len(text),word_count=len(text.split())))
+def item(): return R.choice(prod)
+def table(n,prices=False):
+ a=[]
+ for x in range(n):
+  s,d,u=item(); q=R.randint(8,600); pr=R.randint(8,120)
+  a.append(f'{s} | {d} | {q} {u}'+(f' | USD {pr}.00 | USD {q*pr:,.2f}' if prices else ''))
+ return '\n'.join(a)
+for v in range(5):
+ s,d,u=item(); q=R.randint(50,800)
+ add('P01','PEDIMENTO_STANDARD_ES','PEDIMENTO','ES','EASY',True,v,f'''{W}\nRESUMEN DE PEDIMENTO SINTETICO\nReferencia SYN-CUS-2026-{10481+v*137}\nOperacion IMPORTACION DE PRUEBA\nAduana FICTICIA {90+v}\nImportador {org[1]}\nFactura NCI-INV-2026-{3184+v}\nMercancia {s} {d}\nCantidad {q} {u}\nPeso bruto {R.randint(300,2200)} kg''','standard customs summary')
+ add('P02','PEDIMENTO_MULTILINE_ES','PEDIMENTO','ES','MEDIUM',v<4,v,f'''{W}\n{'PEDIMENTO SINTETICO - ' if v<4 else ''}REPORTE DE OPERACION ADUANERA\nReferencia SYN-CUS-2026-{25017+v*173}\nImportador {org[1]} Proveedor {org[0]}\nEmbarque SHP-2026-{58214+v}\nPARTIDAS\n{table(3+2*v)}\nEstatus PENDIENTE DE VALIDACION HUMANA''','multi-line customs report')
+ raw=f'''SYNTHETIC NOT VALID REF SYN CUS 2026 {40862+v*211} OPERACION IMPORTACION ADUANA FICTICIA {91+v} IMPORTADOR INDUSTRIAS RIO CLARO FACTURA NCI INV {3184+v} MERCANCIA {s} {d} CANT {q} {u} PESO {R.randint(300,1500)} KG REVISION REQUERIDA'''
+ add('P03','PEDIMENTO_DEGRADED_ES','PEDIMENTO','ES','HARD','PARTIAL',v,raw.upper().replace('O','0',2),'degraded customs text')
+ add('I01','INVOICE_US_EN','COMMERCIAL_INVOICE','EN','EASY',True,v,f'''{W}\nCOMMERCIAL INVOICE\nInvoice Number NCI-INV-2026-{3184+v*119}\nSeller {org[0]}\n{['Buyer','Sold To','Bill To','Buyer','Sold To'][v]} {org[1]}\nShip To {places[2+v%4]}\nDescription | Quantity | Unit Price | Amount\n{table(1+2*v,True)}\nCurrency USD\nFreight USD {120+75*v}.00''','English invoice with variable lines')
+ add('I02','INVOICE_MX_ES','COMMERCIAL_INVOICE','ES','EASY',True,v,f'''{W}\nFACTURA COMERCIAL\nNumero FIC-2026-{7724+83*v}\n{'Proveedor' if v%2 else 'Vendedor'} {org[2]}\n{'Cliente' if v%2 else 'Comprador'} {org[1]}\nClave | Descripcion | Cantidad | Precio unitario | Importe\n{table(1+v,True)}\nMoneda MXN''','Spanish invoice labels')
+ add('I03','INVOICE_UNTITLED_BI','COMMERCIAL_INVOICE','BI','HARD',False,v,f'''SYNTHETIC TEST DOCUMENT\nNo NCI-2026-{5419+91*v} Date Fecha 2026-11-{18+v}\nSeller Vendedor {org[0]}\nBuyer Comprador {org[1]}\nPart Number Clave {s}\nDescription Descripcion {d}\nQty Cantidad {q}\nUnit Price Precio Unitario USD {32+6*v}.00\nAmount Due Total USD {q*(32+6*v):,.2f}'''+(f'\nGross Weight Peso bruto {120+20*v} kg' if v>=3 else ''),'untitled bilingual invoice')
+ add('PK01','PACKING_STANDARD_EN','PACKING_LIST','EN','EASY',True,v,f'''{W}\nPACKING LIST\nPacking List NCI-PL-2026-{4442+101*v}\nShipment SHP-2026-{58214+v}\nShip From {org[0]}\nShip To {org[1]}\nPackage | Part Number | Description | Quantity | Net Weight | Gross Weight\n{table(1+2*v)}\nTotal Packages {1+2*v}''','standard packing list')
+ add('PK02','PACKING_PALLET_BI','PACKING_LIST','BI','MEDIUM',True,v,f'''SYNTHETIC TEST DATA\nPALLET PACKING REPORT REPORTE DE EMPAQUE\nReference NCI-PL-2026-{5510+109*v}\nPallet PLT-TEST-{4+v:02d}\nCartons {4+3*v}\nSKU {s} Description {d}\nUnits per carton {5+2*v}\nNet weight Peso neto {220+60*v} kg\nGross weight Peso bruto {250+65*v} kg\nDimensions {120+5*v} x 100 x {110+8*v} cm''','pallet packing report')
+ add('PK03','PACKING_UNTITLED_EN','PACKING_LIST','EN','HARD',False,v,f'''SYNTHETIC TEST DOCUMENT\nShipment SHP-2026-{77510+v}\nPallet PLT-{7+v:02d} Carton CTN-{32+v:03d}\nPart {s} {d}\nQty {100+37*v} {u} Lot LOT-TEST-{771+v}\nNet {82+11*v} KG Gross {91+13*v} KG\nSize {100+2*v} X {80+v} X {75+3*v} CM''','untitled package detail')
+ add('B01','BOL_ROAD_EN','BILL_OF_LADING_OR_WAYBILL','EN','EASY',True,v,f'''{W}\nBILL OF LADING\n{'BOL Number' if v%2==0 else 'Pro Number'} TCS-BOL-2026-{3618+123*v}\nShipper {org[0]}\nConsignee {org[1]}\nCarrier {org[3]}\nOrigin {places[v%2]} Destination {places[2+v%4]}\nEquipment TEST-TRAILER-{84+v} Seal TEST-SEAL-{6042+v}\nPieces {18+4*v} Weight {980+250*v} kg\nFreight Terms {['Prepaid','Collect','Third Party','Prepaid','Collect'][v]}''','road bill of lading')
+ add('B02','AWB_AIR_EN','BILL_OF_LADING_OR_WAYBILL','EN','MEDIUM',True,v,f'''{W}\nAIR WAYBILL SUMMARY\nAWB ANB-AWB-TEST-{804216+719*v}\nCarrier {org[4]}\nShipper {org[7]} Consignee {org[1]}\nDeparture North Valley Test Airport {v+1}\nDestination Rio Claro Test Airport {v+1}\nPieces {6+2*v}\nGross Weight {180+45*v} kg\nChargeable Weight {195+48*v} kg\nGoods {prod[v][1]}''','air waybill')
+ title='WAYBILL CARTA DE PORTE INTERNA DE PRUEBA' if v<3 else 'CARTA DE PORTE INTERNA DE PRUEBA'
+ add('B03','WAYBILL_MINIMAL_BI','BILL_OF_LADING_OR_WAYBILL','BI','HARD',v<3,v,f'''SYNTHETIC TEST RECORD\n{title}\nRef TCS-TEST-{1184+74*v}\nRemitente Shipper {org[0]}\nConsignatario Consignee {org[1]}\nTransportista Carrier {org[3]}\nOrigen {places[v%2]} Destino {places[2+v%4]}\nBultos {18+3*v} Peso {980+240*v} KG\nMercancia {prod[v][1]}''','minimal bilingual waybill')
+ add('CP01','CARTA_PORTE_ROAD_ES','CARTA_PORTE','ES','EASY',True,v,f'''{W}\nRESUMEN CARTA PORTE DE PRUEBA\nReferencia SYN-CP-2026-{48120+141*v}\nAutotransporte terrestre de prueba\nTransportista {org[3]}\nOrigen {places[2]} Destino {places[3+v%3]}\nMercancias {s} {d}\nCantidad {120+60*v} {u}\nPeso {540+175*v} kg\nUnidad TEST-TRUCK-{204+v}\nOperador {people[v]}''','road Carta Porte summary')
+ add('CP02','CARTA_PORTE_INTL_BI','CARTA_PORTE','BI','MEDIUM',True,v,f'''{W}\nCARTA PORTE INTERNATIONAL TRANSPORT TEST SUMMARY\nReference SYN-CP-2026-{73591+153*v}\nInternational transport YES TEST DATA\nOrigin country FICTIONAL-{['US','CA','US','CA','US'][v]} Destination FICTIONAL-MX\nShipper {org[0 if v%2==0 else 7]}\nConsignee {org[1]}\nOrigin {places[v%2]} Destination {places[2+v%4]}\nGoods {s} {d}\nQuantity {75+45*v} {u}\nGross weight {305+100*v} kg''','international Carta Porte summary')
+ cp=('CARTA PORTE ' if v<3 else '')+f'''CP REF SYN CP 2026 {90418+197*v} AUTOTRANSPORTE ORIGEN {places[2]} DESTINO {places[3]} MERCANCIAS {s} {d} CANT {24+14*v} PESO {680+95*v} KG UNIDAD TEST TRUCK {511+v} OPERADOR {people[v]} TRANSPORTISTA CAMINO SOLAR'''
+ add('CP03','CARTA_PORTE_DEGRADED_ES','CARTA_PORTE','ES','HARD',v<3,v,'SYNTHETIC NO VALIDO '+cp.upper().replace('O','0',2),'degraded Carta Porte text')
+
+unknown=[
+('U01','UNKNOWN_HR_ES','ES','MEDIUM',lambda v:f'SOLICITUD DE AUSENCIA DATOS SINTETICOS\nEmpleado {people[v]}\nDepartamento Servicios Administrativos\nFecha {14+v} diciembre 2026\nMotivo asunto personal\nDias {1+v%3}'),
+('U02','UNKNOWN_IT_EN','EN','MEDIUM',lambda v:f'SYNTHETIC IT SUPPORT TICKET\nTicket IT-TEST-{4821+v}\nRequester {people[v]}\nIssue laptop cannot connect to training network after password reset\nDevice TEST-LAPTOP-{204+v}'),
+('U03','UNKNOWN_MEETING_BI','BI','MEDIUM',lambda v:f'MINUTAS DE REUNION MEETING MINUTES\nReference MTG-TEST-{117+v}\nTopics training schedule classroom availability presentation order\nActions {people[v]} prepares slides'),
+('U04','UNKNOWN_CONTRACT_EN','EN','MEDIUM',lambda v:f'SYNTHETIC SERVICE AGREEMENT\nBetween {org[6]} and {org[7]}\nScope fictional training materials version {v+1}\nTerm January through March 2027\nMonthly fee USD {2400+250*v:,.2f}'),
+('U05','UNKNOWN_FINANCE_EN','EN','MEDIUM',lambda v:f'SYNTHETIC MONTHLY FINANCIAL SUMMARY\nRevenue USD {42000+1300*v:,}\nAdministrative expense USD {18300+500*v:,}\nSoftware expense USD {4200+225*v:,}\nNet result USD {19500+575*v:,}'),
+('U06','UNKNOWN_QUOTE_BI','BI','HARD',lambda v:f'COTIZACION QUOTATION SYNTHETIC\nQuotation QTE-2026-{7312+v}\nSupplier {org[6]} Customer {org[5]}\nItem Training room rental\nQuantity {3+v} days\nUnit price MXN {7500+400*v:,.2f}\nQuote total MXN {(3+v)*(7500+400*v):,.2f}'),
+('U07','UNKNOWN_MAINTENANCE_ES','ES','HARD',lambda v:f'REPORTE DE INSPECCION DE MANTENIMIENTO\nUbicacion edificio capacitacion zona {chr(65+v)}\nEquipo proyector TEST-PROJ-{22+v}\nPiezas cable control soporte\nCantidad accesorios {4+v}\nCondicion limpieza preventiva')]
+for tid,g,l,d,fn in unknown:
+ for v in range(5): add(tid,g,'UNKNOWN_OR_OUT_OF_DOMAIN',l,d,tid not in ('U06','U07'),v,fn(v),'out-of-domain adversarial sample')
+
+fields=list(meta[0]);
+with (root/'metadata.csv').open('w',newline='',encoding='utf-8-sig') as f: w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(meta)
+with (root/'metadata.jsonl').open('w',encoding='utf-8') as f:
+ for r in meta: f.write(json.dumps(r,ensure_ascii=False)+'\n')
+counts={}
+for r in meta: counts[r['final_category']]=counts.get(r['final_category'],0)+1
+hashes=[r['source_text_hash'] for r in meta]
+qa={'record_count':len(meta),'expected_record_count':110,'unique_file_count':len({r['file_name'] for r in meta}),'unique_hash_count':len(set(hashes)),'duplicate_hash_count':len(hashes)-len(set(hashes)),'empty_document_count':sum((root/'documents'/r['file_name']).stat().st_size==0 for r in meta),'minimum_word_count':min(r['word_count'] for r in meta),'maximum_word_count':max(r['word_count'] for r in meta),'class_distribution':counts,'template_group_count':len({r['template_group'] for r in meta}),'synthetic_flag_false_count':sum(not r['is_synthetic'] for r in meta),'out_of_domain_count':sum(r['is_out_of_domain'] for r in meta)}
+qa['all_expected_checks_passed']=qa['record_count']==110 and qa['duplicate_hash_count']==0 and qa['empty_document_count']==0 and qa['synthetic_flag_false_count']==0
+(root/'quality_report.json').write_text(json.dumps(qa,indent=2),encoding='utf-8')
+(root/'README.md').write_text('# Synthetic Customs Document Dataset v1\n\n100% synthetic dataset for TF-IDF + Logistic Regression. No real company or workplace data.\n\n## Distribution\n'+''.join(f'- {k}: {v}\n' for k,v in sorted(counts.items()))+'\nUse grouped cross-validation by template_group. Do not send variations of the same group to both train and test. Create unseen template families for final evaluation.\n',encoding='utf-8')
+shutil.copy2(__file__,root/'generator.py')
+out=Path('/mnt/data/synthetic_customs_dataset_v1.zip'); out.unlink(missing_ok=True)
+with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
+ for p in root.rglob('*'):
+  if p.is_file(): z.write(p,p.relative_to(root.parent))
+print(json.dumps(qa,indent=2)); print(out)
