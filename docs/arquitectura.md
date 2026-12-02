@@ -1,55 +1,76 @@
-# Arquitectura implementada
+# Arquitectura implementada (Fase 1 · clasificación aduanera)
+
+El algoritmo es el mismo del prototipo de oficina. Cambian los datos, la salida y las reglas de ruteo.
 
 ```mermaid
 flowchart LR
     subgraph Entradas
-        A[Reporte nuevo<br/>texto en la interfaz]
-        B[(reportes_etiquetados.csv<br/>100 reportes)]
+        A[Documento nuevo<br/>.txt o texto pegado]
+        B[(data/customs_v1<br/>110 documentos sintéticos<br/>+ label_catalog.json)]
     end
     subgraph Procesamiento
-        C[Limpieza y derivación<br/>src/nlp.py]
-        D[TF-IDF<br/>scikit-learn]
-        E[Regresión Logística<br/>categoría + confianza]
-        F{confianza ≥ umbral?}
-        G[Similitud coseno<br/>reportes similares]
+        C[Normalización<br/>src/nlp.py]
+        D[TF-IDF]
+        E[Regresión Logística<br/>top-1, top-2, margen]
+        F{¿Pasan TODAS las reglas?<br/>probabilidad, margen, longitud,<br/>vocabulario, fuera de dominio,<br/>no UNKNOWN}
+        G[Similitud coseno<br/>solo evidencia de apoyo]
     end
-    subgraph Repositorio
-        H[(SQLite<br/>reportes y correcciones)]
+    subgraph Persistencia
+        H[(SQLite: predicciones<br/>y revisiones con versiones)]
+        R[(models/: versiones<br/>+ ACTIVO.json)]
     end
     subgraph Salidas
-        I[Track A:<br/>archivo automático]
-        J[Track B:<br/>bandeja de pendientes]
-        K[Búsqueda en el repositorio]
-        L[Grafo pyvis]
-        M[Métricas y reentrenamiento]
+        I[Ruta A:<br/>archivo automático]
+        J[Ruta B:<br/>bandeja con motivos]
+        K[Aprobación para<br/>reentrenamiento]
+        L[Candidato vs. activo<br/>en holdout fijo]
     end
-    B --> C
+    B -- "modelo base (sin holdout fijo)" --> R
+    R --> E
     A --> C --> D --> E --> F
     D --> G
     F -- sí --> I --> H
-    F -- no --> J -- "confirma o corrige" --> H
-    H --> K
-    H --> L
-    G --> L
-    H -- "reportes validados" --> M --> E
+    F -- no --> J -- "confirmar / corregir / UNKNOWN / nueva categoría" --> H
+    H --> K --> L -- "activar (explícito)" --> R
 ```
 
 | Capa | Herramienta | Archivo |
 |---|---|---|
 | Interfaz | Streamlit | `app.py` |
-| NLP | Limpieza, stopwords en español, derivación ligera | `src/nlp.py` |
-| Aprendizaje automático | scikit-learn: TF-IDF + Regresión Logística, validación cruzada | `src/model.py` |
-| Recomendación | Similitud coseno sobre los vectores TF-IDF | `src/model.py` |
-| Repositorio | SQLite | `src/db.py` |
+| Datos y catálogo | pandas, JSON versionado | `src/datos_aduanas.py`, `data/customs_v1/label_catalog.json` |
+| NLP | Limpieza, stopwords en español, derivación ligera (sin cambios) | `src/nlp.py` |
+| Clasificación y ruteo | scikit-learn: TF-IDF + Regresión Logística; `ConfigRuteo` | `src/model.py` |
+| Evaluación | Validación agrupada por `template_group`, barrido de umbral | `src/evaluacion_aduanas.py`, `generar_metricas.py` |
+| Versiones | Hash de contenido | `src/versiones.py`, `src/registro_modelos.py` |
+| Auditoría | SQLite con migraciones (`PRAGMA user_version`) | `src/db.py` |
+| Reentrenamiento | Compuerta en holdout fijo | `src/reentrenamiento.py` |
 | Grafo | pyvis | `src/grafo.py` |
 
-## Cambios respecto al diseño de la Parte 1
+## Versiones que acompañan cada predicción
 
-| Parte 1 | Implementado | Motivo |
+| Campo | Cómo se deriva |
+|---|---|
+| `DatasetVersion` | hash de `metadata.csv` + todos los `.txt` (`+corr-<hash>` si incluye correcciones) |
+| `LabelCatalogVersion` | `catalog_version` declarado + hash del archivo |
+| `PreprocessingVersion` | hash de `src/nlp.py` |
+| `VectorizerVersion` | hash de parámetros, vocabulario e IDF del TF-IDF |
+| `ModelVersion` | hash de coeficientes, clases, parámetros y vectorizador |
+| `ThresholdVersion` | hash de los valores de `ConfigRuteo` |
+
+## Esquema SQLite
+
+- v1 (prototipo): `reportes`, `correcciones`. Se conservan con sus datos; la app ya no las usa.
+- v2: `predicciones` (todos los campos de auditoría del roadmap + `RouteReasons`, `Top2Class`, `TextHash`) y
+  `revisiones` (revisor, fecha, acción, predicción y probabilidad originales, decisión final, motivo, notas,
+  versión del modelo, `ApprovedForRetraining` = 0 por defecto, quién y cuándo aprobó).
+
+## Decisiones de esta versión
+
+| Tema | Decisión | Motivo |
 |---|---|---|
-| FastAPI + Streamlit | Solo Streamlit | Un backend separado no aporta valor en un prototipo de un solo usuario. |
-| PostgreSQL | SQLite | Sin servidor; se despliega junto a la app. |
-| spaCy o NLTK | Limpieza propia con stopwords en español | Sin descargas de modelos; el desempeño es equivalente con textos tan cortos. |
-| Umbral de 80 % | 70 % (ajustable) | Calibrado con validación cruzada; ver `docs/metricas.md`. |
-| Reportes con pedidos, unidades e incidencias | Reportes de Recursos Humanos, Finanzas y Soporte Técnico | Es el dataset etiquetado disponible. |
-| Grafo de 12 nodos | Reporte, Categoría, Término clave | El dataset no contiene pedidos, clientes ni unidades. |
+| Algoritmo | Sin cambios (TF-IDF + LR, C=20) | Restricción del roadmap; la sensibilidad a C es plana (ver métricas §8). |
+| Umbral | 0.80 (antes 0.70) | Único valor del barrido con 0 FP críticos en 5 repeticiones. |
+| Modelo de la app | Entrenado sin el holdout fijo (80 docs) | Para que la compuerta compare activo y candidato en datos no vistos. |
+| Catálogo | JSON (no YAML) | Evita agregar PyYAML como dependencia. |
+| Calibración | No se usa | `CalibratedClassifierCV` empeoró ECE, log-loss y Brier con estos datos. |
+| Modelos en disco | `models/` (ignorada por git) | Artefactos de ejecución; se regeneran al iniciar si no existen. |

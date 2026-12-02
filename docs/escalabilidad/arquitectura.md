@@ -10,7 +10,7 @@ flowchart LR
         M[Modelo en memoria<br/>uno por sesión]
         APP <--> M
     end
-    CSV[(reportes_etiquetados.csv)] -- entrenamiento, similares y grafo --> APP
+    CSV[(data/customs_v1 + models/)] -- modelo activo, similares y grafo --> APP
     APP <--> DB[(SQLite<br/>autoknowledge.db)]
 ```
 
