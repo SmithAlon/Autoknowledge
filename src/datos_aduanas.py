@@ -27,6 +27,21 @@ COLUMNAS_ROADMAP = ["record_id", "file_name", "extracted_text", "final_category"
 COLUMNAS_EXTRA = ["template_id", "difficulty", "has_explicit_title", "source_text_hash"]
 
 
+# Holdout fijo para la compuerta de reentrenamiento: la 2.ª familia de plantilla de cada clase + 2 familias
+# fuera de dominio. Se fijó ANTES de ver resultados (regla: segunda plantilla por clase). El modelo base de la
+# app se entrena SIN estos grupos para que la comparación activo vs. candidato sea sobre datos no vistos.
+GRUPOS_HOLDOUT_FIJO = (
+    "PEDIMENTO_MULTILINE_ES", "INVOICE_MX_ES", "PACKING_PALLET_BI", "AWB_AIR_EN", "CARTA_PORTE_INTL_BI",
+    "UNKNOWN_MEETING_BI", "UNKNOWN_QUOTE_BI",
+)
+
+
+def particion_holdout(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(entrenamiento, holdout fijo) por template_group; ningún grupo queda en ambos."""
+    es_h = df["template_group"].isin(GRUPOS_HOLDOUT_FIJO)
+    return df[~es_h].reset_index(drop=True), df[es_h].reset_index(drop=True)
+
+
 class ErrorValidacionDatos(ValueError):
     """El dataset no cumple una validación obligatoria. El mensaje lista todos los problemas."""
 
